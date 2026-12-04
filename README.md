@@ -30,7 +30,7 @@ Powered by Gemini through Google's hosted API, JurisAI combines document retriev
 | Python | Core application logic |
 | Streamlit | Interactive chatbot interface |
 | Gemini API | Hosted language model for response generation |
-| Gemini 2.5 Flash | Language model for generating responses |
+| Gemini 3.8 Flash | Language model for generating responses |
 | Sentence Transformers | Converts text into semantic embeddings |
 | FAISS | Efficient similarity search over document embeddings |
 | PyMuPDF | Extracts text from PDF documents |
