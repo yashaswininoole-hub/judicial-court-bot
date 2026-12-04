@@ -1,6 +1,10 @@
 
+import logging
+
 from src.retrieval.retriever import retrieve_context
 from src.generation.generator import generate_answer
+
+logger = logging.getLogger(__name__)
 
 
 def answer_question(question: str, language: str = "English") -> dict:
@@ -35,7 +39,14 @@ def answer_question(question: str, language: str = "English") -> dict:
             "status": "ok",
         }
 
-    except Exception:
+    except Exception as error:
+        # Keep the traceback useful without risking a provider exception that
+        # includes request data or credentials in its message.
+        logger.error(
+            "Question processing failed (%s); exception details redacted.",
+            type(error).__name__,
+            exc_info=(type(error), Exception("redacted"), error.__traceback__),
+        )
         return {
             "answer": (
                 "Sorry, I couldn't process your question. "
