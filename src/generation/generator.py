@@ -4,7 +4,7 @@ from google import genai
 from google.genai import types
 
 
-MODEL_NAME = "gemini-3.8-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 SYSTEM_PROMPT = """
 You are a Judicial Court Process and Case Flow Explainer Bot for public
