@@ -6,7 +6,7 @@
 
 JurisAI is an AI-powered legal information chatbot designed to help users understand court procedures, judicial processes, and legal terminology through clear, accessible, plain-language explanations. It uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from a collection of legal documents and generate responses grounded in the available sources.
 
-Powered by a locally running Large Language Model (LLM) through Ollama, JurisAI combines document retrieval with AI-generated explanations to make legal information easier to navigate while prioritizing transparency, responsible AI use, and user safety.
+Powered by Gemini through Google's hosted API, JurisAI combines document retrieval with AI-generated explanations to make legal information easier to navigate while prioritizing transparency, responsible AI use, and user safety.
 
 > **Disclaimer:** JurisAI is an informational tool, not a substitute for a qualified legal professional. It does not provide personalized legal advice, predict judicial decisions, or replace official legal sources.
 
@@ -18,7 +18,7 @@ Powered by a locally running Large Language Model (LLM) through Ollama, JurisAI 
 - **Retrieval-Augmented Generation (RAG):** Retrieves relevant passages from the available legal documents before generating an answer.
 - **Source-Grounded Responses:** Uses retrieved document passages to reduce unsupported or fabricated answers.
 - **Plain-Language Explanations:** Simplifies complex legal terminology and procedural information.
-- **Local AI Inference:** Uses Ollama to run the language model locally, reducing dependence on external LLM APIs.
+- **Hosted AI Inference:** Uses Gemini through Google's hosted API.
 - **Context-Aware Responses:** Uses the user's question and retrieved document context to generate relevant answers.
 - **Responsible AI Safeguards:** Restricts legal-advice requests, judicial-outcome predictions, and questions outside the application's intended scope.
 - **Interactive Streamlit UI:** Provides an accessible interface for asking questions and viewing responses.
@@ -29,8 +29,8 @@ Powered by a locally running Large Language Model (LLM) through Ollama, JurisAI 
 |---|---|
 | Python | Core application logic |
 | Streamlit | Interactive chatbot interface |
-| Ollama | Local LLM inference and response generation |
-| Llama 3.2 (if configured) | Language model for generating responses |
+| Gemini API | Hosted language model for response generation |
+| Gemini 2.5 Flash | Language model for generating responses |
 | Sentence Transformers | Converts text into semantic embeddings |
 | FAISS | Efficient similarity search over document embeddings |
 | PyMuPDF | Extracts text from PDF documents |
@@ -49,7 +49,7 @@ JurisAI follows a Retrieval-Augmented Generation (RAG) workflow.
 4. **Embedding Generation:** A Sentence Transformers model converts the chunks into numerical vectors that represent their semantic meaning.
 5. **Vector Indexing:** FAISS stores the vectors and enables efficient similarity searches.
 6. **Context Retrieval:** When a user submits a question, the retriever identifies relevant document passages.
-7. **Answer Generation:** The retrieved passages and question are passed to the Ollama-powered language model.
+7. **Answer Generation:** The retrieved passages and question are passed to the Gemini API.
 8. **Response Delivery:** The chatbot returns a natural-language answer grounded in the retrieved information, subject to the application's safety rules.
 
 ### Architecture
@@ -73,7 +73,7 @@ Relevant Document Passages
 Safety Rules and Prompt Construction
      |
      v
-Ollama LLM
+Gemini API
      |
      v
 Grounded Answer
@@ -94,8 +94,7 @@ Install the following before proceeding:
 
 - Python 3.10 or a compatible version supported by the project dependencies.
 - Git.
-- [Ollama](https://ollama.com/download).
-- The language model configured in `src/generation/generator.py`.
+- A Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey).
 
 
 ### 1. Clone the Repository
@@ -137,23 +136,9 @@ python -m pip install -r requirements.txt
 
 If an installation fails, check the Python version and the package's compatibility with your operating system.
 
-### 4. Set Up Ollama
+### 4. Configure Gemini
 
-Install Ollama and make sure it is running.
-
-If the project is configured to use Llama 3.2, download the model with:
-
-```bash
-ollama pull llama3.2
-```
-
-Verify that the model is available:
-
-```bash
-ollama list
-```
-
-If `generator.py` specifies a different Ollama model, download that model instead. The configured model name must match the model available locally.
+For local development, set `GEMINI_API_KEY` in your environment. In Windows PowerShell, use `$env:GEMINI_API_KEY="your-key-here"`. In Streamlit Community Cloud, add the key in the app's **Settings → Secrets** as `GEMINI_API_KEY = "your-key-here"`. Never commit the key to GitHub.
 
 ### 5. Build the Document Index
 

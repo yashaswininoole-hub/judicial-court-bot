@@ -1,5 +1,5 @@
 streamlit
-ollama
+google-genai
 pymupdf
 sentence-transformers
 faiss-cpu
