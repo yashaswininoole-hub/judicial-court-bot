@@ -43,8 +43,9 @@ def answer_question(question: str, language: str = "English") -> dict:
         # Keep the traceback useful without risking a provider exception that
         # includes request data or credentials in its message.
         logger.error(
-            "Question processing failed (%s); exception details redacted.",
+            "Question processing failed (%s, status=%s); exception details redacted.",
             type(error).__name__,
+            getattr(error, "code", None),
             exc_info=(type(error), Exception("redacted"), error.__traceback__),
         )
         return {
